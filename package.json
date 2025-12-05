@@ -1,0 +1,35 @@
+{
+  "name": "playwright-cucumber-typescript",
+  "version": "1.0.0",
+  "description": "Playwright + Cucumber + TypeScript testing project with Page Object pattern",
+  "main": "index.js",
+  "scripts": {
+    "test": "cucumber-js --config cucumber.config.js",
+    "test:headed": "cross-env HEADED=true cucumber-js --config cucumber.config.js",
+    "test:login": "cucumber-js --config cucumber.config.js --tags @login",
+    "test:logout": "cucumber-js --config cucumber.config.js --tags @logout",
+    "test:debug": "cucumber-js --world-parameters '{\"debug\":true}'",
+    "test:report": "cucumber-js --format json:reports/cucumber-report.json",
+    "test:parallel": "cucumber-js --parallel 2",
+    "test:tags": "cucumber-js --tags",
+    "report": "node scripts/generate-report.js"
+  },
+  "keywords": [
+    "playwright",
+    "cucumber",
+    "typescript",
+    "e2e",
+    "testing"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@cucumber/cucumber": "^10.0.0",
+    "@cucumber/pretty-formatter": "^1.0.1",
+    "@playwright/test": "^1.40.0",
+    "@types/node": "^20.10.0",
+    "cross-env": "^10.1.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.0"
+  }
+}
