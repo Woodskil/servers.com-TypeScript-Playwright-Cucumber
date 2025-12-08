@@ -1,9 +1,10 @@
-## Заметки
-1. Многие локаторы привязаны к тексту элементов, это не хорошо, но классы в тестируемом приложении являются хешируемыми + отсутсвие тестовых или других чётких атрибутов для локаторов.
-2. Многие тесты можно расширить, добавить проверку полей и нотификаций, я могу это сделать, но на это потратиться ещё время. Я буду надеятся что для того чтобы показать мой уровень программирования этого достаточно. 
-3. Некоторые тесты можно было бы сделать API, но так как их немного и они все базовые - не совсем понятно нужно ли это. В качестве примера работы с API я добавил логин через API перед тестами, сохранение токена авторизации в coockies, и удаление создаваемых сушностей в тестах subscription.
-4. При необходимости могу ещё подключить Allure, добавить Docker-конфигурацию и настроить запуск в контейнере, но на это уйдёт какое-то время. 
-5. На всякий случай добавлю что в основном по привычке проверял стабильность тестов в headed режиме, при запуске в headless тоже всё прошло хорошо, но тут я менее уверен в стабильности.
+## Notes
+1. Many locators are tied to the text of elements, which is not ideal, but classes in the tested application are hashed + there are no test attributes or other reliable locator identifiers.
+2. Many tests can be extended by adding field validation and notification checks. I can do this, but it will require additional time. I hope that this is sufficient to demonstrate my programming level.
+3. Some tests could be implemented via API, but since there are only a few and they are basic, it’s unclear whether this is necessary. As an example of API usage, I added: login via API before test execution, saving the authorization token into cookies, and deleting created entities in the subscription tests.
+4. If needed, I can also integrate Allure, add Docker configuration, and set up execution inside a container, but this will take some time.
+5. Just to mention: mostly out of habit, I checked test stability in headed mode. Tests also passed in headless mode, but I'm slightly less confident about stability there.
+
 
 ## Step-by-Step Installation
 
@@ -28,12 +29,12 @@ npx playwright install
 npm run test
 ```
 
-Cкрипты:
+Scripts:
 - `npm run test:headed` - с окном браузера
 - `npm run test:report` - json-репорт в `reports/cucumber-report.json`
 - `npm run test:parallel` - параллельный прогон (2 воркера по умолчанию)
 - `npm run test:headed -- --tags @logout` - запуск тестов с определённым тегом
 
-## Настройки
-- Базовый URL берётся из `support/env.ts` (`ENV.baseURL` = `https://portal.servers.com`), логин/пароль - из переменных окружения `TEST_EMAIL` / `TEST_PASSWORD`, иначе дефолты из `support/test-users.ts`.
-- Для сценариев `@subscriptions and @api-setup` создаётся контакт через REST до UI-шага и удаляется в `After`.
+## Configuration
+- Base URL is taken from `support/env.ts` (`ENV.baseURL` = `https://portal.servers.com`), login/password from environment variables `TEST_EMAIL` / `TEST_PASSWORD`, otherwise defaults from `support/test-users.ts`.
+- For scenarios `@subscriptions` and `@api-setup`, a contact is created via REST before the UI step and removed in `After`.
